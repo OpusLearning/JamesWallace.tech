@@ -10,7 +10,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { withDistServer, notFoundBody, dist } from "../../scripts/lib/serve-dist.mjs";
+import { withDistServer, notFoundBody, ensureBuild, dist } from "../../scripts/lib/serve-dist.mjs";
 
 test("a built route and a static file are served with 200", async () => {
   await withDistServer(async (origin) => {
@@ -41,7 +41,12 @@ test("a path the build does not contain returns 404, not the SPA shell", async (
 // SERVE-DIST-TIDY (backlog, Claude 26 Nov 2026): the request handler used to read `dist/404.html`
 // from disk on every unknown request. The body is now read once and reused, so two calls return the
 // same Buffer. Without the cache each call allocates a new one and this assertion fails.
+//
+// SERVE-DIST-CACHE-TEST (backlog, Claude 27 Nov 2026, review LOW-1): build first, so this test does
+// not depend on an earlier `withDistServer()` having created `dist`. Filtered or run first against a
+// tree with no build, it must fail for a caching reason if it fails at all, not a missing-file one.
 test("the 404 page body is read once and reused", async () => {
+  ensureBuild();
   const first = await notFoundBody();
   assert.ok(first, "dist/404.html should exist after the build");
   assert.equal(await notFoundBody(), first, "the 404 body should be cached, not re-read per request");
