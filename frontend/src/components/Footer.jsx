@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { GUIDES_HUB, ICO, REGISTRATIONS } from "../data/facts";
+import { GUIDES_HUB, ICO, REGISTRATIONS, TUTOR_PLATFORM } from "../data/facts";
 
 // The site's own icons for the registrations strip. They are deliberately not the bodies' logos.
 const BADGE_ICONS = {
@@ -45,6 +45,7 @@ export default function Footer() {
           <li><a href="https://blog.jameswallace.tech/councils/">Find your council&apos;s policies</a></li>
           <li><a href="https://blog.jameswallace.tech/councils/assistant/">Council policy assistant</a></li>
           <li><a href="https://blog.jameswallace.tech/tutors/">The Tutor Handbook</a></li>
+          <li><a href={TUTOR_PLATFORM.url} target="_blank" rel="noopener noreferrer">{TUTOR_PLATFORM.name}: student log in<span aria-hidden="true"> ↗</span></a></li>
           <li><a href="https://portal.jameswallace.tech" target="_blank" rel="noopener noreferrer">Portal<span aria-hidden="true"> ↗</span></a></li>
         </ul></nav>
       </div>

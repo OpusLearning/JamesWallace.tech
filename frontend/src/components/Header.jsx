@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
-import { GUIDES_HUB } from "../data/facts";
+import { GUIDES_HUB, TUTOR_PLATFORM } from "../data/facts";
 
 // LOOK-SITE-1 item 6: at most seven things in the desktop bar, all at least 15px. Four direct
 // links, one "Resources" disclosure, the conversation button and the accessibility icon. Portal
@@ -19,6 +19,7 @@ const resources = [
   { href: "https://blog.jameswallace.tech/councils/", label: "Council policies" },
   { href: "https://blog.jameswallace.tech/councils/assistant/", label: "Council assistant" },
   { href: "https://blog.jameswallace.tech/tutors/", label: "Tutor Handbook" },
+  { href: TUTOR_PLATFORM.url, label: `${TUTOR_PLATFORM.name} (student log in)` },
 ];
 
 export default function Header({ onA11yClick }) {

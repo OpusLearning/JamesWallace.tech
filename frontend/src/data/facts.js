@@ -415,6 +415,14 @@ export const GUIDES = [
 
 // The journal's index of every guide, and the one note that describes the whole set.
 export const GUIDES_HUB = GUIDES[0];
+
+// TP-HOME-1 (James, 1 Dec 2026): the Tutor Pathway, James's own learning platform for the young
+// people he tutors, live since 1 Dec 2026. Students log in with the code and password James gives them.
+export const TUTOR_PLATFORM = {
+  name: "Tutor Pathway",
+  url: "https://learn.jameswallace.tech/",
+  studentLogin: "https://learn.jameswallace.tech/learn/login",
+};
 export const GUIDES_NOTE =
   "Free, for parents and carers in England, written from the law and government guidance. Information, not legal advice.";
 

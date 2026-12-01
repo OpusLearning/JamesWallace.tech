@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import usePageMeta from "../hooks/usePageMeta";
-import { SAFEGUARDING_ROLES } from "../data/facts";
+import { SAFEGUARDING_ROLES, TUTOR_PLATFORM } from "../data/facts";
 import PageHeader from "../components/PageHeader";
 
 /**
@@ -156,6 +156,25 @@ export default function Students() {
               </figure>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 3b. Between sessions (TP-HOME-1) */}
+      <section className="jw-section jw-section--tight jw-section-warm">
+        <div className="jw-container" style={{ maxWidth: "46rem" }}>
+          <h2 style={{ marginBottom: "1.25rem" }}>Between sessions</h2>
+          <p className="jw-body jw-body--students">
+            You can practise on {TUTOR_PLATFORM.name}, James&apos;s learning site. James sets up your course and gives you your own login card.
+          </p>
+          <p className="jw-body jw-body--students">Short practice, help on every question, and you can see your progress.</p>
+          <a
+            href={TUTOR_PLATFORM.studentLogin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jw-btn-primary"
+          >
+            Log in to {TUTOR_PLATFORM.name}<span aria-hidden="true"> ↗</span>
+          </a>
         </div>
       </section>
 
